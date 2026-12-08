@@ -878,7 +878,7 @@ __metadata:
     "@codemirror/view": "npm:^6.44.2"
     "@mantine/core": "npm:^9.9.0"
     "@mantine/hooks": "npm:^9.9.0"
-    "@mapka/react-maplibre-map": "npm:^0.17.3"
+    "@mapka/react-maplibre-map": "npm:^0.17.4"
     "@mapka/split-panel": "npm:^0.17.1"
     "@tabler/icons-react": "npm:^3.55.0"
     "@types/react": "npm:^19.3.3"
@@ -950,7 +950,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@mapka/react-maplibre-map@npm:^0.17.3, @mapka/react-maplibre-map@workspace:packages/react-maplibre-map":
+"@mapka/react-maplibre-map@npm:^0.17.4, @mapka/react-maplibre-map@workspace:packages/react-maplibre-map":
   version: 0.0.0-use.local
   resolution: "@mapka/react-maplibre-map@workspace:packages/react-maplibre-map"
   dependencies:

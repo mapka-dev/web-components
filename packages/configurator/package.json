@@ -1,6 +1,6 @@
 {
   "name": "@mapka/configurator",
-  "version": "0.17.3",
+  "version": "0.17.4",
   "type": "module",
   "license": "Apache-2.0",
   "exports": {
@@ -24,7 +24,7 @@
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",
     "@codemirror/view": "^6.44.2",
-    "@mapka/react-maplibre-map": "^0.17.3",
+    "@mapka/react-maplibre-map": "^0.17.4",
     "@mapka/split-panel": "^0.17.1",
     "@tabler/icons-react": "^3.55.0",
     "codemirror": "^6.0.2",
