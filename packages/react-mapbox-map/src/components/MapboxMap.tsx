@@ -14,17 +14,17 @@ const noopTransformRequest: RequestTransformFunction = (url) => {
 
 const createTransformRequest =
   (apiKey?: string, transformRequest?: RequestTransformFunction | null): RequestTransformFunction =>
-  (url) => {
-    if ((!isEmpty(apiKey) && url.includes("mapka.dev")) || url.includes("mapka.localhost")) {
-      return {
-        url,
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-        },
-      };
-    }
-    return transformRequest ? transformRequest(url) : noopTransformRequest(url);
-  };
+    (url) => {
+      if ((!isEmpty(apiKey) && url.includes("mapka.dev")) || url.includes("mapka.localhost")) {
+        return {
+          url,
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+          },
+        };
+      }
+      return transformRequest ? transformRequest(url) : noopTransformRequest(url);
+    };
 
 interface MapboxMapProps<Map extends mapbox.Map = mapbox.Map, O extends MapOptions = MapOptions> {
   center?: [number, number];
@@ -81,7 +81,7 @@ export function MapboxMap<M extends mapbox.Map = mapbox.Map, O extends MapOption
         }
 
         const mapInstance = BaseMap
-          ? (new BaseMap(mapOption as O) as M)
+          ? (new BaseMap(mapOption as O))
           : (new mapbox.Map(mapOption) as M);
 
         container.current = element;
@@ -139,7 +139,8 @@ export function MapboxMap<M extends mapbox.Map = mapbox.Map, O extends MapOption
 
   if (!injectMapboxStyles) {
     return <MapboxContainer ref={initMap} style={styles} />;
-  } else {
+  }
+  else {
     return (
       <>
         <MapboxStyles />

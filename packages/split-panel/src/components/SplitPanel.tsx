@@ -70,7 +70,8 @@ export function SplitPanel({ rightPanel, leftPanel }: SplitPanelProps) {
 
     if (rect.width > 700) {
       element.setAttribute("data-direction", "col");
-    } else {
+    }
+    else {
       element.setAttribute("data-direction", "row");
     }
   }, []);
@@ -87,7 +88,8 @@ export function SplitPanel({ rightPanel, leftPanel }: SplitPanelProps) {
           splitPanelRef.current.setAttribute("data-direction", "col");
           splitPanelRef.current.style.removeProperty("grid-template-rows");
           splitPanelRef.current.style.removeProperty("grid-template-columns");
-        } else {
+        }
+        else {
           splitPanelRef.current.setAttribute("data-direction", "row");
           splitPanelRef.current.style.removeProperty("grid-template-rows");
           splitPanelRef.current.style.removeProperty("grid-template-columns");

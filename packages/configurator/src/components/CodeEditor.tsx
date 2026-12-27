@@ -27,7 +27,8 @@ async function evalInContext(code?: string, context: Record<string, unknown> = {
   try {
     const fn = new Function("context", codeWithVars)(context);
     await fn();
-  } catch (error) {
+  }
+  catch (error) {
     console.warn("Code evaluation failed", codeWithVars, error);
   }
 }
@@ -71,7 +72,7 @@ export const CodeEditor: FC<CodeEditorProps> = ({
     if (!containerRef.current) return;
     if (!editorRef.current) return;
 
-    const state = editorRef.current.state;
+    const { state } = editorRef.current;
     if (value !== state.doc.toString()) {
       state.update({
         changes: {

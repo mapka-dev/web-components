@@ -9,7 +9,7 @@ export const renderShadow = (el: HTMLElement, html: string, css?: string) => {
     return;
   }
   const shadow = el.attachShadow({ mode: "open" });
-  shadow.innerHTML = css ? `<style>${css}</style>${html}` : `${html}`;
+  shadow.innerHTML = css ? `<style>${css}</style>${html}` : html;
 };
 
 export class SplitPanel extends HTMLElement {
@@ -26,12 +26,14 @@ export class SplitPanel extends HTMLElement {
     this.#isResizing = value;
     if (value) {
       this.setAttribute("resizing", "");
-    } else {
+    }
+    else {
       this.style.userSelect = "";
       this.style.cursor = "";
       this.removeAttribute("resizing");
     }
   }
+
   get isResizing() {
     return this.#isResizing;
   }
@@ -41,8 +43,8 @@ export class SplitPanel extends HTMLElement {
       return;
     }
     this.median = this.shadowRoot.querySelector("#median") as HTMLDivElement;
-    this.mapPanel = this.querySelector('[slot="map-panel"]') as HTMLDivElement;
-    this.contentPanel = this.querySelector('[slot="content-panel"]') as HTMLDivElement;
+    this.mapPanel = this.querySelector("[slot=\"map-panel\"]") as HTMLDivElement;
+    this.contentPanel = this.querySelector("[slot=\"content-panel\"]") as HTMLDivElement;
   };
 
   updateRec = () => {
@@ -83,6 +85,7 @@ export class SplitPanel extends HTMLElement {
     this.addEventListener("pointermove", this.handleResizeDrag);
     this.addEventListener("pointerup", this.handlePointerup);
   };
+
   handlePointerup = (event: PointerEvent) => {
     event.stopPropagation();
     this.isResizing = false;

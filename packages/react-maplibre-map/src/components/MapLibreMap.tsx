@@ -14,17 +14,17 @@ const noopTransformRequest: RequestTransformFunction = (url) => {
 
 const createTransformRequest =
   (apiKey?: string, transformRequest?: RequestTransformFunction | null): RequestTransformFunction =>
-  (url) => {
-    if ((!isEmpty(apiKey) && url.includes("mapka.dev")) || url.includes("mapka.localhost")) {
-      return {
-        url,
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-        },
-      };
-    }
-    return transformRequest ? transformRequest(url) : noopTransformRequest(url);
-  };
+    (url) => {
+      if ((!isEmpty(apiKey) && url.includes("mapka.dev")) || url.includes("mapka.localhost")) {
+        return {
+          url,
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+          },
+        };
+      }
+      return transformRequest ? transformRequest(url) : noopTransformRequest(url);
+    };
 
 interface MapLibreMapProps<
   Map extends maplibre.Map = maplibre.Map,
@@ -82,7 +82,7 @@ export function MapLibreMap<
         }
 
         const mapInstance = BaseMap
-          ? (new BaseMap(mapOption as O) as M)
+          ? (new BaseMap(mapOption as O))
           : (new maplibre.Map(mapOption) as M);
 
         container.current = element;
@@ -140,7 +140,8 @@ export function MapLibreMap<
 
   if (!injectMaplibreStyles) {
     return <MapLibreContainer ref={initMap} style={styles} />;
-  } else {
+  }
+  else {
     return (
       <>
         <MapLibreStyles />
