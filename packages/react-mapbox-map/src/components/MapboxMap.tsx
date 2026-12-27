@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { MapboxContainer } from "./MapboxContainer.js";
 import { isEmpty } from "es-toolkit/compat";
 import { MapboxStyles } from "./MapboxStyles.js";
+import type { ReactElement } from "react";
 import type { RequestTransformFunction, MapOptions, StyleSpecification } from "mapbox-gl";
 
 const noopTransformRequest: RequestTransformFunction = (url) => {
@@ -14,17 +15,18 @@ const noopTransformRequest: RequestTransformFunction = (url) => {
 
 const createTransformRequest =
   (apiKey?: string, transformRequest?: RequestTransformFunction | null): RequestTransformFunction =>
-  (url) => {
-    if ((!isEmpty(apiKey) && url.includes("mapka.dev")) || url.includes("mapka.localhost")) {
-      return {
-        url,
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-        },
-      };
-    }
-    return transformRequest ? transformRequest(url) : noopTransformRequest(url);
-  };
+    // oxlint-disable-next-line typescript/promise-function-async -- the map takes a plain value too; a promise would delay every request
+    (url) => {
+      if ((!isEmpty(apiKey) && url.includes("mapka.dev")) || url.includes("mapka.localhost")) {
+        return {
+          url,
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+          },
+        };
+      }
+      return transformRequest ? transformRequest(url) : noopTransformRequest(url);
+    };
 
 interface MapboxMapProps<Map extends mapbox.Map = mapbox.Map, O extends MapOptions = MapOptions> {
   center?: [number, number];
@@ -42,7 +44,7 @@ interface MapboxMapProps<Map extends mapbox.Map = mapbox.Map, O extends MapOptio
 
 export function MapboxMap<M extends mapbox.Map = mapbox.Map, O extends MapOptions = MapOptions>(
   props: MapboxMapProps<M, O>,
-) {
+): ReactElement {
   const {
     BaseMap,
     width = "100%",
@@ -62,10 +64,9 @@ export function MapboxMap<M extends mapbox.Map = mapbox.Map, O extends MapOption
 
   /*
    * We want to this callback ref to be created only once. Deps update will be handled in dedicated useEffect
-   * biome-ignore lint/correctness/useExhaustiveDependencies: ref callback is created only once
    */
   const initMap = useCallback(
-    (element: HTMLDivElement) => {
+    (element: HTMLDivElement | null) => {
       if (!map.current && element) {
         const mapOption: MapOptions & Record<string, unknown> = {
           container: element,
@@ -81,7 +82,7 @@ export function MapboxMap<M extends mapbox.Map = mapbox.Map, O extends MapOption
         }
 
         const mapInstance = BaseMap
-          ? (new BaseMap(mapOption as O) as M)
+          ? (new BaseMap(mapOption as O))
           : (new mapbox.Map(mapOption) as M);
 
         container.current = element;
@@ -100,9 +101,11 @@ export function MapboxMap<M extends mapbox.Map = mapbox.Map, O extends MapOption
         }
       };
     },
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- the ref callback is created only once
     [accessToken, apiKey],
   );
 
+  // oxlint-disable-next-line react/refs -- the render after the ref callback picks up the map it created
   const currentMap = map.current;
 
   useEffect(() => {
@@ -139,7 +142,8 @@ export function MapboxMap<M extends mapbox.Map = mapbox.Map, O extends MapOption
 
   if (!injectMapboxStyles) {
     return <MapboxContainer ref={initMap} style={styles} />;
-  } else {
+  }
+  else {
     return (
       <>
         <MapboxStyles />

@@ -1,6 +1,7 @@
 {
   "name": "@mapka/root",
   "version": "1.0.0",
+  "type": "module",
   "main": "index.js",
   "author": "chyzwar",
   "license": "UNLICENSED",
@@ -9,8 +10,8 @@
     "node": "26.x"
   },
   "scripts": {
-    "lint": "runner lint",
-    "check": "runner check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "start": "runner start",
     "build": "runner build",
     "build:watch": "runner build:watch",
@@ -22,8 +23,7 @@
     ]
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@chyzwar/biome-config": "^0.4.4",
+    "@chyzwar/oxlint-config": "^0.3.0",
     "@chyzwar/runner": "^0.14.2",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
@@ -35,6 +35,8 @@
     "conventional-changelog-conventionalcommits": "^10.4.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "dependenciesMeta": {
@@ -46,7 +48,7 @@
     }
   },
   "lint-staged": {
-    "*.{js,ts,tsx}": "yarn lint"
+    "*.{js,ts,tsx}": "oxlint --fix --no-error-on-unmatched-pattern"
   },
   "packageManager": "yarn@4.18.1"
 }

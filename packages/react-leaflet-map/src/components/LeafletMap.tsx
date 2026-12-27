@@ -21,11 +21,10 @@ export function LeafletMap(props: LeafletMapProps) {
 
   /*
    * We want to this callback ref to be created only once. Deps update will be handled in dedicated useEffect
-   * biome-ignore lint/correctness/useExhaustiveDependencies: ref callback is created only once
    */
-  const initMap = useCallback((element: HTMLDivElement) => {
+  const initMap = useCallback((element: HTMLDivElement | null) => {
     if (!map.current && element) {
-      import("leaflet").then(({ default: L }) => {
+      void import("leaflet").then(({ default: L }) => {
         if (!map.current) {
           const leafletMap = L.map(element, {
             center: [0, 0],
@@ -34,7 +33,7 @@ export function LeafletMap(props: LeafletMapProps) {
               L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 maxZoom: 19,
                 attribution:
-                  'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors',
+                  "Map data &copy; <a href=\"https://www.openstreetmap.org/\">OpenStreetMap</a> contributors",
               }),
             ],
           });
@@ -48,12 +47,15 @@ export function LeafletMap(props: LeafletMapProps) {
         }
       });
     }
+  // oxlint-disable-next-line react-hooks/exhaustive-deps -- the ref callback is created only once
   }, []);
 
   useEffect(() => {
     if (!container.current) return;
 
-    const resizer = new ResizeObserver(debounce(() => map.current?.invalidateSize(), 150));
+    const resizer = new ResizeObserver(debounce(() => {
+      map.current?.invalidateSize();
+    }, 150));
     resizer.observe(container.current);
 
     return () => {

@@ -29,7 +29,7 @@ export function App() {
   };
 
   return (
-    <Stack h="100vh" pt="100px" pb="100px" px="200px" align="center" bg={"gray.1"}>
+    <Stack h="100vh" pt="100px" pb="100px" px="200px" align="center" bg="gray.1">
       <MapLibreSplitPanelExample example={mapLibreCodeExample} />
     </Stack>
   );
