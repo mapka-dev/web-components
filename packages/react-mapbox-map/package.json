@@ -1,6 +1,6 @@
 {
   "name": "@mapka/react-mapbox-map",
-  "version": "0.17.4",
+  "version": "0.17.5",
   "type": "module",
   "description": "Map",
   "sideEffects": false,
@@ -29,7 +29,7 @@
   "author": "chyzwar",
   "license": "Apache-2.0",
   "dependencies": {
-    "@mapka/react-map-shared": "^0.17.1",
+    "@mapka/react-map-shared": "^0.17.5",
     "es-toolkit": "^1.53.2",
     "mapbox-gl": "3.36.1"
   },

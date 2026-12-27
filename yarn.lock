@@ -770,8 +770,8 @@ __metadata:
     "@codemirror/view": "npm:^6.44.2"
     "@mantine/core": "npm:^9.9.0"
     "@mantine/hooks": "npm:^9.9.0"
-    "@mapka/react-maplibre-map": "npm:^0.17.4"
-    "@mapka/split-panel": "npm:^0.17.1"
+    "@mapka/react-maplibre-map": "npm:^0.17.5"
+    "@mapka/split-panel": "npm:^0.17.5"
     "@tabler/icons-react": "npm:^3.55.0"
     "@types/react": "npm:^19.3.3"
     "@types/react-dom": "npm:^19.3.0"
@@ -798,7 +798,7 @@ __metadata:
   resolution: "@mapka/react-leaflet-map@workspace:packages/react-leaflet-map"
   dependencies:
     "@chyzwar/tsconfig": "npm:^0.4.0"
-    "@mapka/react-map-shared": "npm:^0.17.1"
+    "@mapka/react-map-shared": "npm:^0.17.5"
     "@types/leaflet": "npm:^1.9.23"
     "@typescript/native": "npm:typescript@^7.0.2"
     es-toolkit: "npm:^1.53.2"
@@ -812,7 +812,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@mapka/react-map-shared@npm:^0.17.1, @mapka/react-map-shared@workspace:packages/react-map-shared":
+"@mapka/react-map-shared@npm:^0.17.5, @mapka/react-map-shared@workspace:packages/react-map-shared":
   version: 0.0.0-use.local
   resolution: "@mapka/react-map-shared@workspace:packages/react-map-shared"
   dependencies:
@@ -829,7 +829,7 @@ __metadata:
   resolution: "@mapka/react-mapbox-map@workspace:packages/react-mapbox-map"
   dependencies:
     "@chyzwar/tsconfig": "npm:^0.4.0"
-    "@mapka/react-map-shared": "npm:^0.17.1"
+    "@mapka/react-map-shared": "npm:^0.17.5"
     "@typescript/native": "npm:typescript@^7.0.2"
     es-toolkit: "npm:^1.53.2"
     mapbox-gl: "npm:3.36.1"
@@ -842,7 +842,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@mapka/react-maplibre-map@npm:^0.17.4, @mapka/react-maplibre-map@workspace:packages/react-maplibre-map":
+"@mapka/react-maplibre-map@npm:^0.17.5, @mapka/react-maplibre-map@workspace:packages/react-maplibre-map":
   version: 0.0.0-use.local
   resolution: "@mapka/react-maplibre-map@workspace:packages/react-maplibre-map"
   dependencies:
@@ -887,7 +887,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@mapka/split-panel@npm:^0.17.1, @mapka/split-panel@workspace:packages/split-panel":
+"@mapka/split-panel@npm:^0.17.5, @mapka/split-panel@workspace:packages/split-panel":
   version: 0.0.0-use.local
   resolution: "@mapka/split-panel@workspace:packages/split-panel"
   dependencies:
