@@ -25,8 +25,9 @@ async function evalInContext(code?: string, context: Record<string, unknown> = {
   }`;
 
   try {
-    const fn = new Function("context", codeWithVars)(context);
-    await fn();
+    // oxlint-disable-next-line typescript/no-implied-eval -- running the code from the editor is what this component is for
+    const createRun = new Function("context", codeWithVars) as (context: Record<string, unknown>) => () => Promise<void>;
+    await createRun(context)();
   }
   catch (error) {
     console.warn("Code evaluation failed", codeWithVars, error);
@@ -86,7 +87,7 @@ export const CodeEditor: FC<CodeEditorProps> = ({
 
   useEffect(() => {
     if (!waitForContext || context) {
-      evalInContext(code, context);
+      void evalInContext(code, context);
     }
   }, [code, context, waitForContext]);
 

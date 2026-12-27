@@ -1,4 +1,3 @@
-/** biome-ignore-all lint/correctness/useUniqueElementIds: later */
 import { debounce } from "es-toolkit";
 import { type ReactNode, useCallback, useEffect, useRef } from "react";
 
@@ -21,10 +20,11 @@ export function SplitPanel({ rightPanel, leftPanel }: SplitPanelProps) {
       resizing.current = true;
       splitPanelRef.current?.setAttribute("data-resizing", "true");
     };
-    medianRef.current?.addEventListener("pointerdown", handlePointerDown);
+    const median = medianRef.current;
+    median?.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
-      medianRef.current?.removeEventListener("pointerdown", handlePointerDown);
+      median?.removeEventListener("pointerdown", handlePointerDown);
     };
   }, []);
 
@@ -34,10 +34,11 @@ export function SplitPanel({ rightPanel, leftPanel }: SplitPanelProps) {
       resizing.current = false;
       splitPanelRef.current?.setAttribute("data-resizing", "false");
     };
-    medianRef.current?.addEventListener("pointerup", handlePointerUp);
+    const median = medianRef.current;
+    median?.addEventListener("pointerup", handlePointerUp);
 
     return () => {
-      medianRef.current?.removeEventListener("pointerup", handlePointerUp);
+      median?.removeEventListener("pointerup", handlePointerUp);
     };
   }, []);
 

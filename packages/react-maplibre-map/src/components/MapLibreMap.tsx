@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { MapLibreContainer } from "./MapLibreContainer.js";
 import { isEmpty } from "es-toolkit/compat";
 import { MapLibreStyles } from "./MapLibreStyles.js";
+import type { ReactElement } from "react";
 import type { RequestTransformFunction, MapOptions, StyleSpecification } from "maplibre-gl";
 
 const noopTransformRequest: RequestTransformFunction = (url) => {
@@ -14,6 +15,7 @@ const noopTransformRequest: RequestTransformFunction = (url) => {
 
 const createTransformRequest =
   (apiKey?: string, transformRequest?: RequestTransformFunction | null): RequestTransformFunction =>
+    // oxlint-disable-next-line typescript/promise-function-async -- the map takes a plain value too; a promise would delay every request
     (url) => {
       if ((!isEmpty(apiKey) && url.includes("mapka.dev")) || url.includes("mapka.localhost")) {
         return {
@@ -45,7 +47,7 @@ interface MapLibreMapProps<
 export function MapLibreMap<
   M extends maplibre.Map = maplibre.Map,
   O extends MapOptions = MapOptions,
->(props: MapLibreMapProps<M, O>) {
+>(props: MapLibreMapProps<M, O>): ReactElement {
   const {
     BaseMap,
     width = "100%",
@@ -64,10 +66,9 @@ export function MapLibreMap<
 
   /*
    * We want to this callback ref to be created only once. Deps update will be handled in dedicated useEffect
-   * biome-ignore lint/correctness/useExhaustiveDependencies: ref callback is created only once
    */
   const initMap = useCallback(
-    (element: HTMLDivElement) => {
+    (element: HTMLDivElement | null) => {
       if (!map.current && element) {
         const mapOption: MapOptions & Record<string, unknown> = {
           container: element,
@@ -101,9 +102,11 @@ export function MapLibreMap<
         }
       };
     },
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- the ref callback is created only once
     [apiKey],
   );
 
+  // oxlint-disable-next-line react/refs -- the render after the ref callback picks up the map it created
   const currentMap = map.current;
 
   useEffect(() => {

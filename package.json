@@ -1,6 +1,7 @@
 {
   "name": "@mapka/root",
   "version": "1.0.0",
+  "type": "module",
   "main": "index.js",
   "author": "chyzwar",
   "license": "UNLICENSED",

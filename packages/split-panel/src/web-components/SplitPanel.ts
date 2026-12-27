@@ -14,15 +14,15 @@ export const renderShadow = (el: HTMLElement, html: string, css?: string) => {
 
 export class SplitPanel extends HTMLElement {
   #isResizing = false;
-  isMobileView: boolean | null = null;
-  visiblePanel: "map" | "content" = "map";
+  public isMobileView: boolean | null = null;
+  public visiblePanel: "map" | "content" = "map";
 
-  rec: DOMRect | null = null;
-  median!: HTMLDivElement;
-  mapPanel!: HTMLDivElement;
-  contentPanel!: HTMLDivElement;
+  public rec: DOMRect | null = null;
+  public median!: HTMLDivElement;
+  public mapPanel!: HTMLDivElement;
+  public contentPanel!: HTMLDivElement;
 
-  set isResizing(value) {
+  public set isResizing(value) {
     this.#isResizing = value;
     if (value) {
       this.setAttribute("resizing", "");
@@ -34,11 +34,11 @@ export class SplitPanel extends HTMLElement {
     }
   }
 
-  get isResizing() {
+  public get isResizing() {
     return this.#isResizing;
   }
 
-  cacheDom = () => {
+  public cacheDom = () => {
     if (!this.shadowRoot) {
       return;
     }
@@ -47,17 +47,17 @@ export class SplitPanel extends HTMLElement {
     this.contentPanel = this.querySelector("[slot=\"content-panel\"]") as HTMLDivElement;
   };
 
-  updateRec = () => {
+  public updateRec = () => {
     this.rec = this.getBoundingClientRect();
   };
 
-  switchToMobile = () => {
+  public switchToMobile = () => {
     this.isMobileView = true;
     this.style.gridTemplateColumns = mobileColumns;
     this.style.overflowX = "hidden";
   };
 
-  switchDesktop = () => {
+  public switchDesktop = () => {
     this.isMobileView = false;
     this.style.gridTemplateColumns = desktopColumns;
     this.style.overflowX = "auto";
@@ -65,7 +65,7 @@ export class SplitPanel extends HTMLElement {
     this.contentPanel.style.transform = "none";
   };
 
-  handleResolution = () => {
+  public handleResolution = () => {
     if (window.innerWidth < 1024 && this.style.gridTemplateColumns !== mobileColumns) {
       this.switchToMobile();
     }
@@ -74,26 +74,26 @@ export class SplitPanel extends HTMLElement {
     }
   };
 
-  handleWindowResize = debounce(() => {
+  public handleWindowResize = debounce(() => {
     this.updateRec();
     this.handleResolution();
   }, 500);
 
-  handlePointerdown = (event: PointerEvent) => {
+  public handlePointerdown = (event: PointerEvent) => {
     event.stopPropagation();
     this.isResizing = true;
     this.addEventListener("pointermove", this.handleResizeDrag);
     this.addEventListener("pointerup", this.handlePointerup);
   };
 
-  handlePointerup = (event: PointerEvent) => {
+  public handlePointerup = (event: PointerEvent) => {
     event.stopPropagation();
     this.isResizing = false;
     this.removeEventListener("pointermove", this.handleResizeDrag);
     this.removeEventListener("pointerup", this.handlePointerup);
   };
 
-  handleResizeDrag = (e: PointerEvent) => {
+  public handleResizeDrag = (e: PointerEvent) => {
     e.stopPropagation();
     if (this.rec) {
       const newMedianLeft = e.clientX - this.rec.left;
@@ -101,21 +101,21 @@ export class SplitPanel extends HTMLElement {
     }
   };
 
-  attachLocalEvents = () => {
+  public attachLocalEvents = () => {
     this.median.addEventListener("pointerdown", this.handlePointerdown);
   };
 
-  attachEvents = () => {
+  public attachEvents = () => {
     window.addEventListener("resize", this.handleWindowResize);
     window.addEventListener("loaded", this.handleResolution);
   };
 
-  disconnectEvents = () => {
+  public disconnectEvents = () => {
     window.removeEventListener("resize", this.handleWindowResize);
     window.removeEventListener("loaded", this.handleResolution);
   };
 
-  connectedCallback() {
+  public connectedCallback() {
     this.render();
     this.cacheDom();
     this.attachEvents();
@@ -124,11 +124,11 @@ export class SplitPanel extends HTMLElement {
     this.handleResolution();
   }
 
-  disconnectedCallback(): void {
+  public disconnectedCallback(): void {
     this.disconnectEvents();
   }
 
-  static styles = ` 
+  public static styles = ` 
     :host { 
       display: grid;
       min-height: 100%;
@@ -171,13 +171,13 @@ export class SplitPanel extends HTMLElement {
     ::slotted(*) { overflow: auto; }
   `;
 
-  static html = `
+  public static html = `
     <slot id="map-panel" name="map-panel"></slot>
     <div id="median" part="median"></div>
     <slot id="content-panel" name="content-panel"></slot>
   `;
 
-  render() {
+  public render() {
     renderShadow(this, SplitPanel.html, SplitPanel.styles);
   }
 }
